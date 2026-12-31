@@ -6,9 +6,9 @@
 
 {
   imports =
-    [ # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
-    ];
+    if builtins.pathExists /etc/nixos/hardware-configuration.nix
+    then [ /etc/nixos/hardware-configuration.nix ]
+    else [ ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -73,7 +73,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
